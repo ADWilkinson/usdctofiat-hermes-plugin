@@ -102,18 +102,9 @@ pip install "usdctofiat>=0.1.0" pytest
 pytest
 ```
 
-Tool behaviour is tested against a mocked client. Six guards check the real contracts instead:
+The offline suite checks the SDK, installer, runtime dispatch, deposit handling and version contract. Changes to caller-visible behavior in `tools.py` or `schemas.py` need a product version bump. `manifest_version` is the installer's compatibility ceiling.
 
-- the installed `usdctofiat` call surface, including the `indexer=` seam `live_indexer.py` injects on;
-- the Hermes installer's manifest ceiling;
-- the security scan the installer runs on the clone before it installs, where a `caution` verdict refuses the documented one-line install rather than merely warning;
-- the Hermes host runtime (`register(ctx)`, the handler dispatch shape, and `provides_tools`);
-- the deposit reads, against the shape the live indexer answers with;
-- the declared product version: `plugin.yaml`, `pyproject.toml`, and the newest `CHANGELOG.md` entry must agree. A change to what `tools.py` or `schemas.py` does to a call moves that number. `manifest_version` is the installer's ceiling, not this.
-
-The Hermes shapes are captured from a pinned revision into `tests/hermes_pinned.py`, so the whole suite runs offline; `scripts/refresh_hermes_pin.py` regenerates that file when the pin moves, and a weekly workflow re-derives it to prove it is still faithful. The scan guard re-implements only the scanner's structural half offline, so the same weekly workflow runs `scripts/hermes_install_scan.py`, which executes the real scanner from the pinned revision over the tracked tree.
-
-The offline suite patches the client, so it can only prove the plugin reads an indexer answer correctly, never that the indexer still answers that way. A second weekly workflow runs `scripts/live_indexer_check.py`, which drives `usdctofiat_deposits` and `usdctofiat_watch` against the real indexer and fails if either stops returning a deposit, and re-derives the accepted currency set so the copy in `tools.py` cannot drift from the protocol in either direction. Neither weekly workflow gates a merge: both read services nobody here operates. Nothing sends a transaction or reads a key.
+Two weekly checks cover upstream behavior separately from merge CI. The [Hermes pin check](https://github.com/ADWilkinson/usdctofiat-hermes-plugin/blob/main/.github/workflows/hermes-pin.yml) checks the pinned host contract and runs its real install scanner. The [live indexer check](https://github.com/ADWilkinson/usdctofiat-hermes-plugin/blob/main/.github/workflows/live-indexer.yml) exercises read-only deposits, watch and accepted currencies. Neither check reads a private key or sends a transaction.
 
 ## Source and support
 
