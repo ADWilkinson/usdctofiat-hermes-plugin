@@ -1,6 +1,6 @@
 # USDCtoFiat Hermes plugin
 
-Cash out Base USDC to fiat from [Hermes Agent](https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin) via **USDCtoFiat by Galleon Labs**.
+Cash out Base USDC to fiat from [Hermes Agent](https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin) via **USDCtoFiat**.
 
 Built on the public Peer/ZKP2P protocol. **Not a Peer Cash product. Not Peerlytics.**
 
@@ -74,7 +74,7 @@ The estimate keeps the vendor's nominal `manager_fee_bps: 10` for compatibility,
 
 ## Product lock
 
-- Product name is **USDCtoFiat by Galleon Labs**.
+- Product name is **USDCtoFiat**.
 - Vendor package is `usdctofiat>=0.1.0`.
 - Attribution is locked to `peer-ref-TOFIAT` then `galleonlabs` inside the client. Callers cannot replace it.
 - Fast earns TOFIAT at 0% spread. Best uses the Delegate rate manager at 10 bps.
