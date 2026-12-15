@@ -1,5 +1,9 @@
 # USDCtoFiat Hermes plugin
 
+> [!IMPORTANT]
+> USDCtoFiat was retired on 14 December 2026. This repository is archived and no longer maintained, so don't start new work with it.
+> If you have an open USDCtoFiat deposit, you can still manage or withdraw it at [usdctofiat.xyz/deposits](https://usdctofiat.xyz/deposits/).
+
 Cash out Base USDC to fiat from [Hermes Agent](https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin) via **USDCtoFiat**.
 
 Built on the public Peer/ZKP2P protocol. **Not a Peer Cash product. Not Peerlytics.**
